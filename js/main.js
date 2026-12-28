@@ -36,4 +36,25 @@ document.addEventListener("DOMContentLoaded", function () {
       promoBtn.setAttribute("aria-expanded", String(isOpen));
     });
   }
+
+  // 3. PICK YOUR FAVORITE 텍스트 이미지 순차 등장 (스크롤 감지)
+  const pickSection = document.querySelector(".pick");
+  const pickText = document.querySelector(".pick-text");
+
+  if (pickSection && pickText) {
+    const pickObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            pickText.classList.add("show");
+          } else {
+            pickText.classList.remove("show");
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    pickObserver.observe(pickSection);
+  }
 });

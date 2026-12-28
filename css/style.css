@@ -80,12 +80,14 @@
 
 /* ① 헤더 */
 .header {
+  position: relative;
+  z-index: 100;
   background-color: #f6f5ef;
   border-top: 2px solid #000000;
-  border-bottom: 1px solid #e5e5e5;
 }
 
 .header .inner {
+  position: static;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -152,11 +154,11 @@
   border-radius: 5px;
 }
 
-.nav ul {
+.nav > ul {
   display: flex;
 }
 
-.nav li a {
+.nav > ul > li > a {
   display: block;
   padding: 12px 20px 30px;
   font-size: 13px;
@@ -165,16 +167,69 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
-.nav li a:hover {
+.nav > ul > li:hover > a {
   background-color: #2c2a29;
   color: #669900;
+  text-decoration: underline;
+}
+
+/* 서브 드롭다운 메뉴 */
+.sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  background-color: #2c2a29;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.nav > ul > li:hover .sub-menu {
+  max-height: 400px;
+  padding: 26px 0 34px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sub-inner {
+  display: flex;
+  width: 1100px;
+  margin: 0 auto;
+}
+
+.sub-col {
+  width: 220px;
+}
+
+.sub-col h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.sub-col li a {
+  display: block;
+  padding: 4px 0;
+  font-size: 12px;
+  color: #999999;
+}
+
+.sub-col li a:hover {
+  color: #ffffff;
   text-decoration: underline;
 }
 
 /* ② 메인 비주얼 */
 .visual {
   height: 646px;
-  background: url("../img/2023_disney2_top_bg.jpg") no-repeat center center / cover;
+  background: #4e2f12 url("../img/2023_disney2_top_bg.jpg") no-repeat center top;
   overflow: hidden;
 }
 
@@ -185,51 +240,52 @@
 .visual-title {
   position: absolute;
   top: 225px;
-  left: 0;
+  left: -50px;
   text-align: center;
-  z-index: 2;
+  z-index: 3;
 }
 
 .visual-title img {
-  width: 370px;
+  width: 440px;
   height: auto;
 }
 
 .btn-visual {
-  margin-top: 38px;
-  border-color: #6b4e31;
-  color: #4a331d;
+  margin-top: 68px;
+  border-color: #3c2614;
+  color: #3c2614;
 }
 
 .btn-visual:hover {
-  background-color: #6b4e31;
+  background-color: #3c2614;
   color: #ffffff;
 }
 
 .drink-1 {
   position: absolute;
-  left: 375px;
-  bottom: 48px;
-  width: 280px;
+  top: 100px;
+  left: 405px;
+  width: 310px;
   height: auto;
   z-index: 1;
 }
 
 .drink-3 {
   position: absolute;
-  left: 635px;
-  top: 38px;
-  width: 280px;
+  top: 112px;
+  left: 695px;
+  width: 295px;
   height: auto;
+  z-index: 1;
 }
 
 .drink-2 {
   position: absolute;
-  right: -20px;
-  bottom: 45px;
-  width: 300px;
+  left: 875px;
+  bottom: 105px;
+  width: 345px;
   height: auto;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* ③ 공지사항 & 프로모션 바 */
@@ -469,7 +525,7 @@
 /* ⑦ PICK YOUR FAVORITE */
 .pick {
   height: 800px;
-  background: url("../img/230921_1_pc_pick_bg.jpg") no-repeat center center / cover;
+  background: url("../img/230921_1_pc_pick_bg.jpg") no-repeat center center / cover fixed;
   overflow: hidden;
 }
 
@@ -489,12 +545,24 @@
   width: 258px;
   height: auto;
   margin-left: auto;
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .pick-desc {
   width: 362px;
   height: auto;
   margin-top: 40px;
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.pick-text.show .pick-title,
+.pick-text.show .pick-desc {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .pick-text .btn {
@@ -838,6 +906,10 @@
   .store {
     height: auto;
     padding: 50px 0;
+  }
+
+  .pick {
+    background-attachment: scroll;
   }
 
   .bean-img,
